@@ -496,6 +496,27 @@ details.spd summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:
 .hero h1.h1q br{display:block}.hero h1.h1q em{margin-left:0}
 @media (max-width:700px){.hero .halo{aspect-ratio:1/1}.h-bk{--w:14.5cqw}.h-c{--w:26cqw}.h-bk span,.h-name{display:none}.h-c span{font-size:20px}}
 .concept .cc p.who5{font-family:var(--serif);font-size:42px;font-weight:700;color:var(--gold2);line-height:1.1;margin-top:6px}
+
+/* 3D айналмалы сахна */
+.halo .h-stage{position:absolute;inset:0;perspective:120cqw;perspective-origin:50% 40%}
+.h-scene{position:absolute;left:50%;top:47%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-13deg)}
+.h-ring{position:absolute;left:0;top:0;transform-style:preserve-3d;animation:hring 36s linear infinite}
+.halo:hover .h-ring{animation-play-state:paused}
+@keyframes hring{to{transform:rotateY(-360deg)}}
+.h-it{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateY(var(--ang)) translateZ(var(--R,36cqw))}
+.h-it .h-bk{position:absolute;left:0;top:0;--w:11cqw;transform:translate(-50%,-50%) rotateY(calc(-1 * var(--ang)));perspective:none;transform-style:preserve-3d;animation:hbill 36s linear infinite}
+@keyframes hbill{from{transform:translate(-50%,-50%) rotateY(calc(-1 * var(--ang)))}to{transform:translate(-50%,-50%) rotateY(calc(360deg - var(--ang)))}}
+.halo:hover .h-it .h-bk{animation-play-state:paused}
+.h-it .h-bk .bk{transform:rotateY(-22deg) rotateX(4deg)!important}
+.h-it .h-bk:hover .bk{transform:rotateY(0) translateZ(3cqw) scale(1.12)!important}
+.h-it .h-bk .bk{animation:none}
+
+.h-it .h-bk::after{display:none}
+.h-it .h-bk span{backface-visibility:hidden}
+.h-scene>.h-c{position:absolute;left:0;top:0;transform:translate(-50%,-50%);transform-style:preserve-3d;perspective:none}
+.h-orbit{position:absolute;left:calc(var(--R,36cqw) * -1);top:calc(var(--R,36cqw) * -1);width:calc(var(--R,36cqw) * 2);height:calc(var(--R,36cqw) * 2);border-radius:50%;border:2px solid rgba(255,214,130,.45);box-shadow:0 0 3cqw rgba(255,200,110,.35),inset 0 0 3cqw rgba(255,200,110,.25);transform:translateY(9cqw) rotateX(90deg)}
+.h-hint{position:absolute;right:2.4%;bottom:3.5%;font-size:clamp(10px,1cqw,13px);font-weight:700;color:#f3d48b;opacity:.75}
+@media (max-width:700px){.halo{--R:35cqw}.h-it .h-bk{--w:17cqw}.h-scene{top:44%}.h-orbit{transform:translateY(15cqw) rotateX(90deg)}.h-hint{display:none}}
 </style>
 </head>
 <body>
@@ -1201,15 +1222,14 @@ function renderCal(){const box=document.getElementById('cal');if(!box)return;
 BOOKS.forEach((b,i)=>b.n=String(i+1).padStart(2,'0'));
 for(let i=GLOSS.length-1;i>=0;i--)if(GLOSS[i][2]&&!BOOKS.some(b=>b.id===GLOSS[i][2]))GLOSS.splice(i,1);
 /* ---------- басты бет: нұр шашқан шыңырау (3D кітаптар) ---------- */
-const FAR={"shynyrau": 0.932, "anyz": 0.693, "urker": 0.988, "elen": 0.994, "qus": 0.984, "alt": 0.899, "bult": 0.784, "kui": 0.724, "baige": 0.717};
+const FAR={"shynyrau": 1.0, "anyz": 0.693, "urker": 0.988, "elen": 0.994, "qus": 0.984, "alt": 0.899, "bult": 0.784, "kui": 0.724, "baige": 0.717};
 function book3d(b,cls,style){const ar=FAR[b.id]||.75;return `<a class="${cls}" href="#${b.id}" style="${style};--ar:${ar};--c:${b.color[1]};--a:${b.color[0]}"><div class="bk"><div class="bk-f"><img src="${img('covers/front/'+b.id+'.jpg')}" alt="${b.title}"></div><div class="bk-b"></div><div class="bk-s"></div><div class="bk-p"></div><div class="bk-t"></div></div><span>${b.title}</span></a>`}
 (function(){const h=document.getElementById('halo');if(!h)return;const c=BOOKS.find(b=>b.id==='shynyrau'),o=BOOKS.filter(b=>b.id!=='shynyrau');
- const P=o.map((b,i)=>{const a=-Math.PI/2+Math.PI/o.length+i*2*Math.PI/o.length;return [50+40*Math.cos(a),50+35*Math.sin(a)]});
- let s='<div class="h-rays"></div><div class="h-glow"></div><svg class="h-beams" viewBox="0 0 100 100" preserveAspectRatio="none">';
- P.forEach(([x,y],i)=>s+=`<line x1="50" y1="50" x2="${x}" y2="${y}" stroke="${o[i].color[0]}" vector-effect="non-scaling-stroke" style="animation-delay:${i*.35}s"/>`);
- s+='</svg>';for(let i=0;i<26;i++)s+=`<i class="h-sp" style="left:${42+Math.random()*16}%;animation-delay:${(Math.random()*6).toFixed(2)}s;animation-duration:${(4+Math.random()*4).toFixed(2)}s"></i>`;
- o.forEach((b,i)=>s+=book3d(b,'h-bk',`left:${P[i][0]}%;top:${P[i][1]}%;--ry:${P[i][0]<50?32:-32}deg;animation-delay:${(i*.45).toFixed(2)}s`));
- s+=book3d(c,'h-c','--ry:-18deg')+'<div class="h-name">Әбіш Кекілбайұлы</div>';
+ let s='<div class="h-rays"></div><div class="h-glow"></div>';
+ for(let i=0;i<26;i++)s+=`<i class="h-sp" style="left:${42+Math.random()*16}%;animation-delay:${(Math.random()*6).toFixed(2)}s;animation-duration:${(4+Math.random()*4).toFixed(2)}s"></i>`;
+ s+='<div class="h-stage"><div class="h-scene"><div class="h-orbit"></div><div class="h-ring">';
+ o.forEach((b,i)=>s+=`<div class="h-it" style="--ang:${(i*360/o.length).toFixed(1)}deg">${book3d(b,'h-bk','--ry:0deg')}</div>`);
+ s+='</div>'+book3d(c,'h-c','--ry:-16deg')+'</div></div><div class="h-name">Әбіш Кекілбайұлы</div><div class="h-hint">↻ кітапты таңда</div>';
  h.innerHTML=s})();
 /* ---------- render ---------- */
 const shelf=document.getElementById('shelf'),wrapP=document.getElementById('posters'),nav=document.getElementById('navlinks');
