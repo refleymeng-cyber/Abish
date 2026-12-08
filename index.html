@@ -537,10 +537,11 @@ details.spd summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:
 .rd-ti b{display:block;font-family:var(--serif);font-size:22px;line-height:1}.rd-ti span{font-size:12px;color:#d8c9a8}
 .rd-act{display:flex;align-items:center;gap:10px}.rd-p{font-size:13px;font-weight:700;color:var(--gold2);white-space:nowrap}
 .rd-ic,.rd-x,.rd-sm{background:rgba(255,255,255,.08);color:#f7efdc;border:1px solid rgba(216,169,74,.4);border-radius:999px;padding:8px 14px;font-weight:700;cursor:pointer;font-family:inherit}
+.rd-zv{font-size:12px;font-weight:700;color:#d8c9a8;min-width:38px;text-align:center}
 .rd-x{background:var(--gold);color:#1a1206;border-color:var(--gold)}
-.rd-stage{position:relative;flex:1;display:grid;place-items:center;overflow:hidden;perspective:2400px;touch-action:pan-y}
+.rd-stage{position:relative;flex:1;display:flex;overflow:auto;padding:14px 0;perspective:2400px;touch-action:pan-y}
 .rd-lamp{position:absolute;left:50%;top:-20%;width:90%;height:80%;transform:translateX(-50%);background:radial-gradient(closest-side,rgba(255,214,140,.18),transparent);pointer-events:none}
-.rd-book{position:relative;display:flex;transform:rotateX(7deg);transform-style:preserve-3d;transition:opacity .4s;box-shadow:0 40px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4)}
+.rd-book{position:relative;display:flex;margin:auto;transform-style:preserve-3d;transition:opacity .4s;box-shadow:0 40px 70px rgba(0,0,0,.6),0 0 0 1px rgba(0,0,0,.4)}
 .rd-edge{position:absolute;inset:-6px -10px -12px;border-radius:6px;background:linear-gradient(#5b3b1c,#3b2410);z-index:-1;box-shadow:inset 0 0 0 2px rgba(216,169,74,.35)}
 .rd-edge::before,.rd-edge::after{content:"";position:absolute;top:6px;bottom:8px;width:8px;background:repeating-linear-gradient(90deg,#efe4c8 0 1px,#cbbb94 1px 2px)}
 .rd-edge::before{left:3px}.rd-edge::after{right:3px}
@@ -558,20 +559,20 @@ details.spd summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:
 .rd-leaf.run{transition:transform .75s cubic-bezier(.45,.05,.3,1)}.rd-leaf.fwd.run{transform:rotateY(-180deg)}.rd-leaf.back.run{transform:rotateY(0)}
 .rd-f,.rd-bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#fbf6ea;box-shadow:0 0 20px rgba(0,0,0,.25)}
 .rd-bk{transform:rotateY(180deg)}
-.rd-nav{position:absolute;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid rgba(216,169,74,.5);background:rgba(20,12,6,.6);color:#f3d48b;font-size:34px;line-height:1;cursor:pointer;z-index:6}
+.rd-nav{position:fixed;top:50%;transform:translateY(-50%);width:54px;height:54px;border-radius:50%;border:1px solid rgba(216,169,74,.5);background:rgba(20,12,6,.6);color:#f3d48b;font-size:34px;line-height:1;cursor:pointer;z-index:6}
 .rd-nav:disabled{opacity:.25;cursor:default}.rd-prev{left:16px}.rd-next{right:16px}
 .rd-load{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;font-weight:700;color:#f3d48b;text-align:center;padding:20px}
 .rd-spin{width:46px;height:46px;border-radius:50%;border:4px solid rgba(243,212,139,.25);border-top-color:#f3d48b;animation:rdsp 1s linear infinite}@keyframes rdsp{to{transform:rotate(360deg)}}
 .rd-bot{display:flex;align-items:center;gap:12px;padding:10px 18px 14px}
 .rd-bot input{flex:1;accent-color:#d8a94a}.rd-hint{font-size:11px;color:#bfae8a;white-space:nowrap}
-@media (max-width:700px){.rd-hint,.rd-ic{display:none}.rd-nav{width:42px;height:42px;font-size:26px}.rd-prev{left:6px}.rd-next{right:6px}.rd-ti b{font-size:18px}.rd-ti span{display:none}}
+@media (max-width:700px){.rd-hint,#rdZ,.rd-p{display:none}.rd-zm{padding:6px 10px}.rd-nav{width:42px;height:42px;font-size:26px}.rd-prev{left:6px}.rd-next{right:6px}.rd-ti b{font-size:18px}.rd-ti span{display:none}}
 </style>
 </head>
 <body>
 <nav class="top"><div class="wrap">
   <a class="brand" href="#top">Әбіш әлемі</a>
   <div class="navlinks" id="navlinks"><a href="#top">Басты бет</a></div>
-  <button class="btn" onclick="openShow()">▶ Қорғау режимі</button>
+  <a class="btn" href="#oqu">📖 Оқу залы</a>
 </div></nav>
 
 <header class="home-only hero" id="top"><div class="wrap">
@@ -580,8 +581,8 @@ details.spd summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:
     <h1 class="h1q">Шыңыраудың тереңі — жер астында,<br><em>Әбіш мұрасының тереңі — ұлт жадында</em></h1>
     <p class="slogan">9 кітап — 9 инфографика</p>
     <p class="lead">Әбіш Кекілбайұлының тоғыз шығармасы — тоғыз инфографика: сандар, карталар, кейіпкерлер желісі және бүгінгі оқырманға айтар ой.</p>
-    <div class="hero-nums"><div><b>9</b><span>кітап</span></div><div><b>9</b><span>инфографика</span></div><div><b>7′</b><span>қорғау регламенті</span></div></div>
-    <div class="hero-actions"><a class="btn" href="#sore">Кітаптарды ашу ↓</a><button class="btn ghost" onclick="openShow()">▶ 7 минуттық қорғау</button></div>
+    <div class="hero-nums"><div><b>9</b><span>кітап</span></div><div><b>9</b><span>инфографика</span></div><div><b>5</b><span>кітапты толық оқу</span></div></div>
+    <div class="hero-actions"><a class="btn" href="#sore">Кітаптарды ашу ↓</a><a class="btn ghost" href="#oqu">📖 Кітаптарды оқу</a></div>
   </div>
   <div class="slot halo" id="halo"></div>
 </div></header>
@@ -708,7 +709,7 @@ details.spd summary{cursor:pointer;font-weight:800;color:var(--gold2);font-size:
   <div class="gloss" id="gloss"></div>
 </div></section>
 <div class="orn home-only"></div>
-<section class="home-only block no-print" id="qorgau"><div class="wrap">
+<section class="home-only block no-print" id="qorgau" style="display:none!important"><div class="wrap">
   <div class="sh"><div class="kicker">Регламент · 5–7 минут</div><h2>Қорғау жоспары</h2><p>«Қорғау режимі» слайдтарды толық экранда ашып, уақытты өзі санайды. «📝 Суфлер» батырмасы қорғау сөзін экранның төменгі жағына шығарады.</p></div>
   <div class="plan">
     <div><div class="bar" id="bar"></div><ul class="plist" id="plist"></ul>
@@ -1278,12 +1279,12 @@ const READ={
  elen:{n:434,t:'Елең-алаң',g:'Роман'},
  baige:{n:26,t:'Бәйгеторы',g:'Повесть'}
 };
-const RD={doc:null,id:null,n:0,s:0,single:false,ar:.7,pw:0,ph:0,busy:false,cache:new Map(),tok:0};
+const RD={z:1,doc:null,id:null,n:0,s:0,single:false,ar:.7,pw:0,ph:0,busy:false,cache:new Map(),tok:0};
 function loadPdfjs(){return new Promise((res,rej)=>{if(window.pdfjsLib){pdfjsLib.GlobalWorkerOptions.workerSrc=window.PDFW||'reader/pdf.worker.min.js';return res()}
  const s=document.createElement('script');s.src='reader/pdf.min.js';s.onload=()=>{pdfjsLib.GlobalWorkerOptions.workerSrc='reader/pdf.worker.min.js';res()};s.onerror=rej;document.head.appendChild(s)})}
 function rdEl(){let r=document.getElementById('rd');if(r)return r;
  document.body.insertAdjacentHTML('beforeend',`<div id="rd" class="rd" aria-hidden="true">
- <div class="rd-top"><div class="rd-ti"><img id="rdC" alt=""><div><b id="rdT"></b><span id="rdG"></span></div></div><div class="rd-act"><span id="rdP" class="rd-p"></span><button class="rd-ic" id="rdZ" title="Толық экран">⛶</button><button class="rd-x" id="rdX">✕ Жабу</button></div></div>
+ <div class="rd-top"><div class="rd-ti"><img id="rdC" alt=""><div><b id="rdT"></b><span id="rdG"></span></div></div><div class="rd-act"><span id="rdP" class="rd-p"></span><button class="rd-ic rd-zm" id="rdZo" title="Кішірейту">A−</button><span class="rd-zv" id="rdZv">100%</span><button class="rd-ic rd-zm" id="rdZi" title="Үлкейту">A+</button><button class="rd-ic" id="rdZ" title="Толық экран">⛶</button><button class="rd-x" id="rdX">✕ Жабу</button></div></div>
  <div class="rd-stage" id="rdStage"><div class="rd-lamp"></div>
   <div class="rd-book" id="rdB"><div class="rd-edge"></div><div class="rd-pg rd-l" id="rdL"><canvas></canvas></div><div class="rd-pg rd-r" id="rdR"><canvas></canvas></div><div class="rd-spine"></div>
    <div class="rd-leaf" id="rdLeaf"><div class="rd-f"><canvas></canvas></div><div class="rd-bk"><canvas></canvas></div><i class="rd-sh"></i></div></div>
@@ -1292,6 +1293,7 @@ function rdEl(){let r=document.getElementById('rd');if(r)return r;
  <div class="rd-bot"><button class="rd-sm" id="rdFirst">⏮</button><input type="range" id="rdS" min="1" value="1"><button class="rd-sm" id="rdLast">⏭</button><span class="rd-hint">← → пернелері · бетті басу · саусақпен сырғыту</span></div></div>`);
  r=document.getElementById('rd');
  rdq('rdX').onclick=closeReader;rdq('rdNext').onclick=()=>rdFlip(1);rdq('rdPrev').onclick=()=>rdFlip(-1);
+ const zs=[1,1.35,1.75,2.25];rdq('rdZi').onclick=()=>rdZoom(1);rdq('rdZo').onclick=()=>rdZoom(-1);
  rdq('rdFirst').onclick=()=>rdJump(1);rdq('rdLast').onclick=()=>rdJump(RD.n);
  rdq('rdS').onchange=e=>rdJump(+e.target.value);
  rdq('rdZ').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():r.requestFullscreen()}catch(e){}};
@@ -1318,22 +1320,24 @@ async function openReader(id){const r=rdEl(),m=READ[id];if(!m)return;
   await rdShow();rdq('rdLoad').style.display='none';rdq('rdB').style.opacity=1}
  catch(e){rdq('rdLoad').querySelector('span').textContent='Кітапты ашу мүмкін болмады. Интернет байланысын тексеріңіз.';console.error(e)}}
 function closeReader(){const r=rdq('rd');if(!r)return;r.classList.remove('on');r.setAttribute('aria-hidden','true');document.body.style.overflow='';try{if(document.fullscreenElement)document.exitFullscreen()}catch(e){}}
+function rdZoom(d){const L=[1,1.4,1.8,2.3];let i=L.indexOf(RD.z)+d;i=Math.max(0,Math.min(L.length-1,i));if(L[i]===RD.z)return;const p=rdPages().filter(x=>x&&x>=1)[0]||1;RD.z=L[i];rdq('rdZv').textContent=Math.round(RD.z*100)+'%';rdLayout();RD.s=RD.single?p:Math.floor(p/2);rdShow();rdq('rdStage').scrollTop=0}
 function rdLayout(){const st=rdq('rdStage'),W=st.clientWidth,H=st.clientHeight;const wasSingle=RD.single;
- RD.single=W<760||W/H<1.05;const ar=RD.ar,cols=RD.single?1:2;
- let ph=H*.9,pw=ph*ar;if(pw*cols>W*.86){pw=W*.86/cols;ph=pw/ar}RD.pw=Math.floor(pw);RD.ph=Math.floor(ph);
+ RD.single=RD.z>1||W<760||W/H<1.05;const ar=RD.ar,cols=RD.single?1:2;
+ let ph=H*.94,pw=ph*ar;if(pw*cols>W*.88){pw=W*.88/cols;ph=pw/ar}
+ if(RD.z>1){pw=Math.min(W*.96,pw*RD.z);ph=pw/ar}RD.pw=Math.floor(pw);RD.ph=Math.floor(ph);
  const b=rdq('rdB');b.style.width=RD.pw*cols+'px';b.style.height=RD.ph+'px';b.classList.toggle('single',RD.single);
  if(wasSingle!==RD.single&&RD.doc){RD.s=RD.single?Math.max(1,RD.s*2):Math.floor(RD.s/2)}
  RD.cache.clear()}
 function rdPages(){return RD.single?[null,RD.s]:[2*RD.s,2*RD.s+1]}
-async function rdRender(p){if(p<1||p>RD.n)return null;const dpr=Math.min(2,window.devicePixelRatio||1),k=p+'@'+RD.pw;
+async function rdRender(p){if(p<1||p>RD.n)return null;const dpr=Math.min(3,Math.max(2,(window.devicePixelRatio||1)*1.5),3000/Math.max(1,RD.pw)),k=p+'@'+RD.pw;
  if(RD.cache.has(k))return RD.cache.get(k);
  const pr=(async()=>{const pg=await RD.doc.getPage(p),vp0=pg.getViewport({scale:1}),sc=RD.pw*dpr/vp0.width,vp=pg.getViewport({scale:sc});
   const c=document.createElement('canvas');c.width=Math.floor(vp.width);c.height=Math.floor(vp.height);const x=c.getContext('2d');x.fillStyle='#fbf6ea';x.fillRect(0,0,c.width,c.height);
   await pg.render({canvasContext:x,viewport:vp}).promise;return c})();
  RD.cache.set(k,pr);if(RD.cache.size>16)RD.cache.delete(RD.cache.keys().next().value);return pr}
-async function rdPaint(host,p){const cv=host.querySelector('canvas');const dpr=Math.min(2,window.devicePixelRatio||1);
+async function rdPaint(host,p){const cv=host.querySelector('canvas');const dpr=Math.min(3,Math.max(2,(window.devicePixelRatio||1)*1.5),3000/Math.max(1,RD.pw));
  cv.width=Math.floor(RD.pw*dpr);cv.height=Math.floor(RD.ph*dpr);const x=cv.getContext('2d');x.fillStyle=p<1||p>RD.n?'#efe4c8':'#fbf6ea';x.fillRect(0,0,cv.width,cv.height);
- host.classList.toggle('blank',p<1||p>RD.n);if(p<1||p>RD.n)return;const t=++RD.tok;const c=await rdRender(p);if(!c)return;x.drawImage(c,0,0,cv.width,cv.height)}
+ host.classList.toggle('blank',p<1||p>RD.n);if(p<1||p>RD.n)return;const t=++RD.tok;const c=await rdRender(p);if(!c)return;x.imageSmoothingQuality='high';if(RD.id==='urker'||RD.id==='elen')x.filter='contrast(1.3) brightness(1.04) saturate(.6)';x.drawImage(c,0,0,cv.width,cv.height);x.filter='none'}
 function rdInfo(){const[l,r]=rdPages();const a=[l,r].filter(p=>p&&p>=1&&p<=RD.n);rdq('rdP').textContent=(a.length?a.join('–'):'')+' / '+RD.n+' бет';
  rdq('rdS').value=a[0]||1;rdq('rdPrev').disabled=RD.single?RD.s<=1:RD.s<=0;rdq('rdNext').disabled=RD.single?RD.s>=RD.n:2*RD.s+1>=RD.n;
  try{localStorage.setItem('abish-read-'+RD.id,a[0]||1)}catch(e){}
@@ -1642,7 +1646,7 @@ function route(){const h=location.hash.slice(1);const isBook=BOOKS.some(b=>b.id=
  document.querySelectorAll('#navlinks a').forEach(a=>a.style.background=a.getAttribute('href')==='#'+h?'rgba(216,169,74,.18)':'');
  const b=BOOKS.find(x=>x.id===h);document.title=b?`«${b.title}» — Әбіш әлемі`:'Әбіш әлемі: 9 шығарма';
  if(isBook||h==='top'||!h)window.scrollTo(0,0);else{const el=document.getElementById(h);if(el)setTimeout(()=>el.scrollIntoView({behavior:'smooth'}),60)}}
-nav.insertAdjacentHTML('beforeend',`<a href="#oqu">Оқу залы</a><a href="#tujyrymdama">Жоспар</a><a href="#test">Тест</a><a href="#aksiyalar">Акциялар</a><a href="#sozdik">Сөздік</a><a href="#qorgau">Қорғау</a>`);
+nav.insertAdjacentHTML('beforeend',`<a href="#oqu">Оқу залы</a><a href="#tujyrymdama">Жоспар</a><a href="#test">Тест</a><a href="#aksiyalar">Акциялар</a><a href="#sozdik">Сөздік</a>`);
 window.addEventListener('hashchange',route);route();
 (function load3D(){const go=()=>{const after=()=>{HAS3D=detect3D();if(!HAS3D)return;const h3=document.getElementById('shelf3d');h3.style.display='block';
   buildShelf().then(ok=>{if(!ok){h3.style.display='none';return}document.getElementById('shelf').style.display='none';requestAnimationFrame(()=>h3.style.opacity=1);if(!document.body.classList.contains('book'))shelfCtx.start()}).catch(()=>{h3.style.display='none'});
