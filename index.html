@@ -1401,7 +1401,7 @@ async function rdFlip(d){if(!RD.doc||RD.busy)return;
  RD.s=ns;await rdShow()}finally{leaf.className='rd-leaf';RD.busy=false}}
 function renderReadingRoom(){const box=document.getElementById('oquBooks');if(!box)return;
  box.innerHTML=Object.keys(READ).map(id=>{const b=BOOKS.find(x=>x.id===id),m=READ[id];if(!b)return'';
-  return `<div class="oq" style="--a:${b.color[0]}"><button class="oq-b" onclick="openReader('${id}')" aria-label="«${m.t}» кітабын оқу">${book3d(b,'oq-3d','--ry:-24deg').replace(/^<a /,'<span ').replace(/<\/a>$/,'</span>').replace(/ href="[^"]*"/,'')}</button><div class="oq-t"><b>«${m.t}»</b><span>${m.g} · ${m.n} бет</span></div><div class="oq-bt"><button class="btn oq-go" onclick="openReader('${id}')">📖 Оқу</button><button class="btn ghost oq-go" onclick="openQuiz('${id}')">${id==='baige'?'🗝 Квест':'📝 Тест'}</button></div></div>`}).join('')}
+  return `<div class="oq" style="--a:${b.color[0]}"><button class="oq-b" onclick="openReader('${id}')" aria-label="«${m.t}» кітабын оқу">${book3d(b,'oq-3d','--ry:-24deg').replace(/^<a /,'<span ').replace(/<\/a>$/,'</span>').replace(/ href="[^"]*"/,'')}</button><div class="oq-t"><b>«${m.t}»</b><span>${m.g} · ${m.n} бет</span></div><div class="oq-bt"><button class="btn oq-go" onclick="openReader('${id}')">📖 Оқу</button><button class="btn ghost oq-go" onclick="openQuiz('${id}')">📝 Тест</button></div></div>`}).join('')}
 
 /* ===== ТЕСТТЕР: әр сұрақта бірінші нұсқа — дұрыс жауап (экранда араласады) ===== */
 const QZ={
@@ -1573,30 +1573,30 @@ function qzShuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.flo
 function qzEl(){let r=document.getElementById('qz');if(r)return r;
  document.body.insertAdjacentHTML('beforeend',`<div id="qz" class="qz" aria-hidden="true"><div class="qz-box"><div class="qz-head"><div><small id="qzK"></small><b id="qzT"></b></div><button class="rd-x" onclick="closeQuiz()">✕ Жабу</button></div><div class="qz-bar"><i id="qzBar"></i></div><div id="qzBody" class="qz-body"></div></div></div>`);
  r=document.getElementById('qz');document.addEventListener('keydown',e=>{if(r.classList.contains('on')&&e.key==='Escape')closeQuiz()});return r}
-function qzTitle(id){return id==='baige'?'🗝 «'+QUEST_BAIGE.t+'» квест ойыны':'📝 «'+READ[id].t+'» — тест'}
+function qzTitle(id){return '📝 «'+READ[id].t+'» — тест'}
 function openQuiz(id){if(!QZ[id])return;const r=qzEl();QT.id=id;
  try{if(document.getElementById('rd')?.classList.contains('on'))closeReader()}catch(e){}
  r.classList.add('on');r.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
  r.style.setProperty('--qa',(BOOKS.find(b=>b.id===id)||{color:['#d8a94a']}).color[0]);
  document.getElementById('qzK').textContent='Әбіш Кекілбайұлы · 30 сұрақ';document.getElementById('qzT').textContent=qzTitle(id);qzStart()}
 function qzStart(){const id=QT.id;let best='';try{const b=localStorage.getItem('abish-test-'+id);if(b)best=`<p class="qz-best">Сіздің ең жақсы нәтижеңіз: <b>${b}/30</b></p>`}catch(e){}
- const quest=id==='baige'?`<div class="qz-st">${QUEST_BAIGE.st.map((s,i)=>`<span>${i+1}-бекет<br><b>${s}</b></span>`).join('')}</div><p>Повесть желісімен 5 бекеттен өтесің. Әр бекетте — 6 сұрақ. Дұрыс жауап — бекет кілті!</p>`:`<p>Кітапты оқып болдыңыз ба? Шығарма бойынша 30 сұраққа жауап беріп, біліміңізді тексеріңіз.</p>`;
+ const quest=false?`<div class="qz-st">${QUEST_BAIGE.st.map((s,i)=>`<span>${i+1}-бекет<br><b>${s}</b></span>`).join('')}</div><p>Повесть желісімен 5 бекеттен өтесің. Әр бекетте — 6 сұрақ. Дұрыс жауап — бекет кілті!</p>`:`<p>Кітапты оқып болдыңыз ба? Шығарма бойынша 30 сұраққа жауап беріп, біліміңізді тексеріңіз.</p>`;
  document.getElementById('qzBar').style.width='0';
  document.getElementById('qzBody').innerHTML=`<div class="qz-start"><div class="qz-cv"><img src="${img('covers/front/'+id+'.jpg')}" alt=""></div><div>${quest}
   <ul class="qz-rules"><li>30 сұрақ, әрқайсысында 4 жауап нұсқасы</li><li>Жауап бергеннен кейін дұрыс-бұрысы бірден көрінеді</li><li>Соңында ұпай мен баға шығады</li></ul>
   <label class="qz-name">Аты-жөніңіз (міндетті емес)<input id="qzName" placeholder="Мысалы: Айбек С., 7 «Ә» сынып" maxlength="60"></label>${best}
-  <button class="btn" onclick="qzBegin()">▶ ${id==='baige'?'Квестті бастау':'Тестті бастау'}</button></div></div>`}
+  <button class="btn" onclick="qzBegin()">▶ Тестті бастау</button></div></div>`}
 function qzBegin(){QT.name=(document.getElementById('qzName')?.value||'').trim();
  QT.q=QZ[QT.id].map(([q,o])=>({q,o:qzShuffle(o.map((t,k)=>({t,ok:k===0})))}));QT.i=0;QT.ok=0;QT.ans=[];qzShow()}
 function qzShow(){const n=QT.q.length,it=QT.q[QT.i],L='ABCD';
  document.getElementById('qzBar').style.width=(QT.i/n*100)+'%';
- const stage=QT.id==='baige'?`<span class="qz-stg">${QUEST_BAIGE.st[Math.floor(QT.i/6)]} · ${Math.floor(QT.i/6)+1}-бекет</span>`:'';
+ const stage=false?`<span class="qz-stg">${QUEST_BAIGE.st[Math.floor(QT.i/6)]} · ${Math.floor(QT.i/6)+1}-бекет</span>`:'';
  document.getElementById('qzBody').innerHTML=`<div class="qz-q"><div class="qz-meta"><span>${QT.i+1} / ${n}</span>${stage}<span>✅ ${QT.ok}</span></div><h3>${it.q}</h3>
   <div class="qz-opts">${it.o.map((o,k)=>`<button class="qz-o" data-k="${k}"><i>${L[k]}</i><span>${o.t}</span></button>`).join('')}</div><div class="qz-next" id="qzNext"></div></div>`;
  document.querySelectorAll('.qz-o').forEach(b=>b.onclick=()=>qzPick(+b.dataset.k))}
 function qzPick(k){const it=QT.q[QT.i];if(QT.ans[QT.i]!==undefined)return;QT.ans[QT.i]=k;const good=it.o[k].ok;if(good)QT.ok++;
  document.querySelectorAll('.qz-o').forEach((b,j)=>{b.disabled=true;if(it.o[j].ok)b.classList.add('good');else if(j===k)b.classList.add('bad')});
- const last=QT.i===QT.q.length-1,stEnd=QT.id==='baige'&&(QT.i+1)%6===0&&!last;
+ const last=QT.i===QT.q.length-1,stEnd=false&&(QT.i+1)%6===0&&!last;
  document.getElementById('qzNext').innerHTML=`<p class="${good?'g':'b'}">${good?'✔ Дұрыс!':'✘ Қате. Дұрыс жауабы белгіленді.'}</p>${stEnd?`<p class="qz-key">🗝 ${Math.floor(QT.i/6)+1}-бекет аяқталды! Келесі бекет: ${QUEST_BAIGE.st[Math.floor(QT.i/6)+1]}</p>`:''}<button class="btn" id="qzGo">${last?'Нәтижені көру':'Келесі сұрақ →'}</button>`;
  const g=document.getElementById('qzGo');g.onclick=()=>{if(last)qzEnd();else{QT.i++;qzShow()}};g.focus()}
 function qzGrade(p){return p>=85?['5','Өте жақсы! Шығарманы терең білесіз.']:p>=65?['4','Жақсы! Кейбір тұстарын қайта оқыңыз.']:p>=40?['3','Орташа. Кітапты тағы бір парақтаңыз.']:['2','Кітапты оқып, қайта тапсырып көріңіз.']}
@@ -1604,7 +1604,7 @@ function qzEnd(){const n=QT.q.length,p=Math.round(QT.ok/n*100),[g,msg]=qzGrade(p
  try{const b=+localStorage.getItem('abish-test-'+id)||0;if(QT.ok>b)localStorage.setItem('abish-test-'+id,QT.ok)}catch(e){}
  document.getElementById('qzBar').style.width='100%';
  const wrong=QT.q.map((it,i)=>({it,i})).filter(x=>!x.it.o[QT.ans[x.i]]?.ok);
- const keys=id==='baige'?`<div class="qz-st">${QUEST_BAIGE.st.map((s,j)=>{const c=QT.q.slice(j*6,j*6+6).filter((it,m)=>it.o[QT.ans[j*6+m]]?.ok).length;return `<span class="${c>=4?'on':''}">${c>=4?'🗝':'🔒'} ${s}<br><b>${c}/6</b></span>`}).join('')}</div><p class="qz-small">Бекет кілті 6 сұрақтың кемінде 4-еуіне дұрыс жауап бергенде беріледі.</p>`:'';
+ const keys=false?`<div class="qz-st">${QUEST_BAIGE.st.map((s,j)=>{const c=QT.q.slice(j*6,j*6+6).filter((it,m)=>it.o[QT.ans[j*6+m]]?.ok).length;return `<span class="${c>=4?'on':''}">${c>=4?'🗝':'🔒'} ${s}<br><b>${c}/6</b></span>`}).join('')}</div><p class="qz-small">Бекет кілті 6 сұрақтың кемінде 4-еуіне дұрыс жауап бергенде беріледі.</p>`:'';
  const d=new Date().toLocaleDateString('kk-KZ');
  document.getElementById('qzBody').innerHTML=`<div class="qz-res"><div class="qz-card" id="qzCard"><small>${qzTitle(id)}</small><div class="qz-score"><b>${QT.ok}</b><span>/ ${n}</span></div><div class="qz-grade">Баға: <b>${g}</b> · ${p}%</div><p>${msg}</p>${QT.name?`<p class="qz-who">${QT.name.replace(/[<>&]/g,'')} · ${d}</p>`:`<p class="qz-who">${d}</p>`}</div>${keys}
   <div class="qz-acts"><button class="btn" onclick="qzBegin()">↻ Қайта тапсыру</button><button class="btn ghost" onclick="openReader('${id}')">📖 Кітапты ашу</button><button class="btn ghost" onclick="window.print()">🖨 Басып шығару</button></div>
@@ -1635,7 +1635,7 @@ BOOKS.forEach(b=>{
   document.getElementById('heroes').insertAdjacentHTML('beforeend',`<section class="bhero" data-for="${b.id}" style="--hb:${light?'#f5ecd9':b.color[1]};background:${hb};--hf:${fg};--ha:${a}"><canvas></canvas>
    <div class="bh-in"><div><div class="bh-who"><img class="bh-av" src="abish.jpg" alt=""><div class="bh-k">Әбіш Кекілбайұлы · ${b.genre}</div></div><div class="bh-t">${(()=>{let k=0;return b.title.split(' ').map(w=>`<b style="white-space:nowrap;font-weight:inherit">${[...w].map(c=>`<span style="animation-delay:${(k++)*0.05}s">${c}</span>`).join('')}</b>`).join(' ')})()}</div>
    <div class="bh-s">${b.sub}</div><div class="bh-chips">${b.nums.slice(0,3).map(n=>`<span>${n[0]} · ${n[1]}</span>`).join('')}</div>
-   <div class="bh-go"><a href="#${b.id}" onclick="document.getElementById('${b.id}').scrollIntoView({behavior:'smooth'});return false">Шығарма әлеміне ену ↓</a>${READ[b.id]?`<a class="bh-read" href="#${b.id}" onclick="openReader('${b.id}');return false">📖 Кітапты оқу</a><a class="bh-read" href="#${b.id}" onclick="openQuiz('${b.id}');return false">${b.id==='baige'?'🗝 Квест ойыны':'📝 Тест · 30 сұрақ'}</a>`:''}</div></div>
+   <div class="bh-go"><a href="#${b.id}" onclick="document.getElementById('${b.id}').scrollIntoView({behavior:'smooth'});return false">Шығарма әлеміне ену ↓</a>${READ[b.id]?`<a class="bh-read" href="#${b.id}" onclick="openReader('${b.id}');return false">📖 Кітапты оқу</a><a class="bh-read" href="#${b.id}" onclick="openQuiz('${b.id}');return false">📝 Тест · 30 сұрақ</a>`:''}</div></div>
    <div class="bh-art"></div></div><div class="scroll-cue">төмен айналдыр<i></i></div></section>`);
   wrapP.insertAdjacentHTML('beforeend',`
 <article class="poster" id="${b.id}"><div class="frame"></div><div class="p-in">
